@@ -52,6 +52,7 @@ interface AppContextValue {
   refreshAthletes: () => Promise<void>;
   refreshAlerts: () => Promise<void>;
   refreshConfig: () => Promise<void>;
+  switchAthlete: (id: number) => Promise<void>;
   connectBle: (serviceUuid?: string, charUuid?: string) => Promise<void>;
   reconnectBle: () => Promise<void>;
   disconnectBle: () => void;
@@ -320,8 +321,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     bleServiceRef.current?.disconnect();
   }, []);
 
+  const switchAthlete = useCallback(async (id: number) => {
+    setStatus((prev) => (prev ? { ...prev, active_athlete_id: id } : prev));
+    await api.selectActiveAthlete(id);
+    void refreshAnalytics().catch(() => {});
+  }, [refreshAnalytics]);
+
   const activeAthlete =
-    athletes.find((a) => a.id === status?.active_athlete_id) || athletes[0] || null;
+    athletes.find((a) => a.id === status?.active_athlete_id) || null;
   const unreadAlerts = alerts.filter((a) => !a.acknowledged).length;
 
   const isDemo = status?.operating_mode === 'demo';
@@ -366,6 +373,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         refreshAthletes,
         refreshAlerts,
         refreshConfig,
+        switchAthlete,
         connectBle,
         reconnectBle,
         disconnectBle,

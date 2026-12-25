@@ -4,7 +4,7 @@ import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 
 export const AthleteProfilePage: React.FC = () => {
-  const { athletes, activeAthlete, sessions, refreshAthletes, refreshAnalytics, showToast } = useApp();
+  const { athletes, activeAthlete, sessions, refreshAthletes, refreshAnalytics, showToast, switchAthlete } = useApp();
   const [name, setName] = useState('');
   const [age, setAge] = useState('22');
   const [sport, setSport] = useState('Running');
@@ -38,9 +38,8 @@ export const AthleteProfilePage: React.FC = () => {
     }
   };
 
-  const handleSelect = async (id: number) => {
-    await api.selectActiveAthlete(id);
-    await Promise.all([refreshAthletes(), refreshAnalytics()]);
+  const handleSelect = (id: number) => {
+    void switchAthlete(id);
     showToast('Active athlete switched.', 'info');
   };
 
