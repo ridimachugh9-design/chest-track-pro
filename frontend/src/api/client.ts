@@ -182,6 +182,5 @@ export const api = {
 };
 
 export function getDashboardWsUrl(): string {
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${proto}//${window.location.host}/ws/telemetry`;
+  return `wss://chest-track-pro.onrender.com/ws/telemetry`;
 }
