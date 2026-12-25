@@ -7,4 +7,4 @@ websockets>=13.0
 reportlab>=4.2.5
 python-dotenv>=1.0.1
 # Optional for PostgreSQL production deployments:
-# psycopg[binary]>=3.2.0
+psycopg[binary]>=3.2.0
