@@ -12,7 +12,7 @@ import type {
   WorkoutSession,
 } from '../types';
 
-const BASE = '';
+const BASE = 'https://chest-track-pro.onrender.com';
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${url}`, {
